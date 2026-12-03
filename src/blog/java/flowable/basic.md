@@ -1,7 +1,7 @@
 ---
 title: Flowable 流程引擎-流程基础
 pubDatetime: 2026-10-31
-modDatetime: 2026-11-24
+modDatetime: 2026-12-03
 description: 学习流程引擎的基本使用、基本设计结构、任务流转等。
 tags:
   - SpringBoot
@@ -417,6 +417,18 @@ public class MyListener01 implements TaskListener {
 此时流程在<审批人 1> 节点，完成后再查找日志，就会找到对应的打印。此时再查看 `ACT_RU_TASK` 表，原本 <审批人 2> 分配的 lisi，但是现在变成了 Jackie Chan，因为我们在 Listener 中修改了分配人。
 
 ![image](../assets/flowable/basic/20261106224609.png)
+
+#### 任务监听器的最常见场景
+
+可以先看下这个流程图以及描述，来理解为什么需要使用任务监听器。
+
+![image](../assets/flowable/basic/20261203225248.png)
+
+在图中已经把场景说的很清楚了，在国内，从申请人的角度来说，我发起了流程，下一步应该是在部门负责人。
+
+但是：代码（flowable）不这么认为，或者说 bpmn 的哲学并不这么认为。它认为你这一步也是一个任务节点，自然也需要审批。因此：当流程实例在创建后，审批节点其实是 【申请人】，我们需要手动调用一次 `complete(taskId)` 来将节点推进到下一步。
+
+而每个流程图都需要写这个是比较麻烦且容易遗漏的，因此，可以使用任务监听器来完成。监听流程实例的 `create` 阶段，当创建后，自动执行 `complete` 将节点从申请人推进到下一节点。
 
 ## 流程操作方式
 
