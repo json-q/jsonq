@@ -1,7 +1,7 @@
 ---
 title: Flowable 流程引擎-网关
 pubDatetime: 2026-11-27
-modDatetime: 2026-12-03
+modDatetime: 2026-12-04
 description: 排他网关、并行网关、包容网关等
 tags:
   - SpringBoot
@@ -48,3 +48,25 @@ void startFLow() {
 可能类似于这个：
 
 ![image](../assets/flowable/gateway/20261203223641.png)
+
+此时创建一个基础的并行网关流程图。比如离职流程：一个员工离职，每个部门可能会负责将本部门对应职责履行，科数部负责下线员工账号，办公室负责回收固定资产（电脑），财务部负责员工的结余工资发放，每个部门可以同时办理这些事情。
+
+![image](../assets/flowable/gateway/20261204204744.png)
+
+当申请人节点完成时，进入并行网关，此时观察 `ACT_RU_TASK` 这张表，往常这张表每个流程只会出现一条数据，此时可以看到出现了三个节点的数据。
+
+![image](../assets/flowable/gateway/20261204204337.png)
+
+此时 `ACT_RU_EXECUTION` 表中，平常也是一条，现在有 4 条（3 个）。
+
+- `ACT_RU_TASK` 中的 `EXECUTION_ID_` 列，就是 `ACT_RU_EXECUTION` 表中的 `ID_` 列。两者关联，
+- `ACT_RU_EXECUTION` 表中的 `PARENT_ID_` 列为空的，就是类似根节点的流程实例。
+- 流程实例 ID `PROC_INST_ID_` 在一个流程中是唯一的，而 `EXECUTION_ID_` 可以表示流程实例中的多个流转分支的执行实例。
+
+![image](../assets/flowable/gateway/20261204215816.png)
+
+> 当并行网关的节点都完成后，会自动聚合，并进入下一步，每个分支审批完，`ACT_RU_TASK` 中的对应数据就会被移除。
+
+## 包容网关
+
+包容网关可以看作是排他网关和并行网关的结合体。
