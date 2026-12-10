@@ -20,6 +20,7 @@ export default defineAstroPaperConfig({
     lightAndDarkMode: true,
     showBackButton: true,
     search: "pagefind",
+    toc: true,
   },
   socials: [
     { name: "github", url: "https://github.com/json-q/jsonq" },

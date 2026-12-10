@@ -1,4 +1,4 @@
-import { unified } from "@astrojs/markdown-remark";
+import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import netlify from "@astrojs/netlify";
 import sitemap from "@astrojs/sitemap";
@@ -9,10 +9,10 @@ import {
 } from "@shikijs/transformers";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, svgoOptimizer } from "astro/config";
-import remarkCollapse from "remark-collapse";
-import remarkToc from "remark-toc";
 import { loadEnv } from "vite";
 import config from "./astro-paper.config";
+import { rehypeInlineToc } from "./src/plugins/rehypeInlineToc";
+import { rehypeTableWrapper } from "./src/plugins/rehypeTableWrapper";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 
 // Only optimize image in netlify
@@ -31,8 +31,14 @@ export default defineConfig({
     enabled: false,
   },
   markdown: {
+    // rehypeInlineToc replaces remark-toc + remark-collapse: a "## Table of contents"
+    // heading still renders as a collapsed list, but no longer enters the outline,
+    // so it can't show up in the layout TOC (features.toc).
+    // rehypeHeadingIds must come first: it assigns heading ids and, because unified
+    // runs a plugin only once, is also where Astro collects `headings`.
+    // rehypeTableWrapper lets wide tables scroll inside the post on small screens.
     processor: unified({
-      remarkPlugins: [remarkToc, [remarkCollapse, { test: "Table of contents" }]],
+      rehypePlugins: [rehypeHeadingIds, rehypeInlineToc, rehypeTableWrapper],
     }),
     shikiConfig: {
       // For more themes, visit https://shiki.style/themes

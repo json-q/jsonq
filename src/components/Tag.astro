@@ -24,13 +24,7 @@ const { tag, tagName, size = "lg" } = Astro.props;
       { "text-lg": size === "lg" },
     ]}
   >
-    <IconHash
-      class:list={[
-        "opacity-80",
-        { "size-5": size === "lg" },
-        { "size-4": size === "sm" },
-      ]}
-    />
+    <IconHash class:list={["opacity-80", { "size-5": size === "lg" }, { "size-4": size === "sm" }]} />
     {tagName}
   </a>
 </li>

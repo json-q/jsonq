@@ -1,0 +1,93 @@
+import { buildTocTree } from "../utils/buildTocTree";
+
+const TOC_HEADING = /^(table[ -]of[ -])?contents?$|^toc$/i;
+const HEADING_TAG = /^h([1-6])$/;
+
+const textOf = (node) => (node.type === "text" ? node.value : (node.children ?? []).map(textOf).join(""));
+
+const list = (items) => ({
+  type: "element",
+  tagName: "ul",
+  properties: {},
+  children: items.map((item) => ({
+    type: "element",
+    tagName: "li",
+    properties: {},
+    children: [
+      {
+        type: "element",
+        tagName: "a",
+        properties: { href: `#${item.slug}` },
+        children: [{ type: "text", value: item.text }],
+      },
+      ...(item.children.length ? [list(item.children)] : []),
+    ],
+  })),
+});
+
+/**
+ * Deprecated: posts get a layout TOC (`features.toc`); support for an
+ * author-written TOC heading ends in v8.
+ *
+ * Rehype plugin that replaces remark-toc + remark-collapse. The heading an
+ * author writes ("## Table of contents", same match as remark-toc) becomes a
+ * collapsed `details.toc-inline` listing the headings after it. The heading
+ * itself is removed, so it isn't in the page outline or in `headings`.
+ *
+ * Needs heading ids: put it after Astro's `rehypeHeadingIds`. unified runs a
+ * plugin only once, so that call is also where Astro collects `headings`;
+ * the removed heading is dropped from that list here.
+ */
+export const rehypeInlineToc =
+  ({ maxDepth = 6 } = {}) =>
+  (tree, file) => {
+    let target;
+    const headings = [];
+
+    const walk = (parent) => {
+      parent.children?.forEach((node, index) => {
+        const level = node.type === "element" && HEADING_TAG.exec(node.tagName)?.[1];
+        if (!level) return walk(node);
+
+        const text = textOf(node).trim();
+        if (!target && TOC_HEADING.test(text)) {
+          target = { parent, index, text, id: node.properties?.id };
+        } else if (target && node.properties?.id) {
+          headings.push({
+            depth: Number(level),
+            slug: node.properties.id,
+            text,
+          });
+        }
+      });
+    };
+    walk(tree);
+
+    if (!target) return;
+    const items = buildTocTree(headings, maxDepth);
+
+    const collected = file.data.astro?.headings;
+    if (collected) {
+      file.data.astro.headings = collected.filter((h) => h.slug !== target.id);
+    }
+
+    target.parent.children.splice(target.index, 1, {
+      type: "element",
+      tagName: "details",
+      properties: { className: ["toc-inline"], dataPagefindIgnore: true },
+      children: [
+        {
+          type: "element",
+          tagName: "summary",
+          properties: {},
+          children: [{ type: "text", value: target.text }],
+        },
+        {
+          type: "element",
+          tagName: "nav",
+          properties: { ariaLabel: target.text, dataTocNav: true },
+          children: items.length ? [list(items)] : [],
+        },
+      ],
+    });
+  };

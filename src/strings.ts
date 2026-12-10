@@ -14,6 +14,7 @@ export const t = {
   post: {
     updatedAt: "更新于",
     backToTop: "回到顶部",
+    tableOfContents: "目录",
     goBack: "返回",
     previousPost: "上一篇",
     nextPost: "下一篇",
@@ -47,6 +48,7 @@ export const t = {
   },
   a11y: {
     skipToContent: "跳转到内容",
+    skipTableOfContents: "跳过目录",
     openMenu: "打开菜单",
     closeMenu: "关闭菜单",
     toggleTheme: "切换主题",

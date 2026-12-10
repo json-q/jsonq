@@ -21,12 +21,10 @@
     "@astrojs/netlify": "^8.2.14",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
-    "@lucide/astro": "^1.87.0",
+    "@lucide/astro": "^1.89.0",
     "astro": "^7.4.14",
     "dayjs": "^1.11.23",
     "lodash.kebabcase": "^4.1.1",
-    "remark-collapse": "^0.1.2",
-    "remark-toc": "^9.0.0",
     "sharp": "^0.35.6",
     "slugify": "^1.6.9"
   },
@@ -34,16 +32,16 @@
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "2.6.10",
     "@pagefind/default-ui": "^1.6.0",
-    "@shikijs/transformers": "^4.6.0",
+    "@shikijs/transformers": "^4.6.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "@types/lodash.kebabcase": "^4.1.9",
     "@types/node": "^25.9.12",
     "cpr": "^3.0.1",
-    "lefthook": "^2.2.4",
+    "lefthook": "^2.3.2",
     "pagefind": "^1.6.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.4.1"
+    "vite": "^8.4.2"
   }
 }

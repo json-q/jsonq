@@ -53,29 +53,23 @@ if (breadcrumbList[0] === "tags" && !Number.isNaN(Number(breadcrumbList[2]))) {
       <span aria-hidden="true" class="opacity-80">&raquo;</span>
     </li>
     {breadcrumbList.map((breadcrumb, index) =>
-        index + 1 === breadcrumbList.length ? (
-          <li>
-            <span
-              class:list={["capitalize opacity-75", { lowercase: index > 0 }]}
-              aria-current="page"
-            >
-              {/* make the last part lowercase in Home > Tags > some-tag */}
-              {navLabels[breadcrumb] ?? decodeSegment(breadcrumb)}
-            </span>
-          </li>
-        ) : (
-          <li class="flex items-center gap-x-1">
-            <a
-              href={getAssetPath(breadcrumb)}
-              class="capitalize opacity-70"
-            >
-              {navLabels[breadcrumb] ?? decodeSegment(breadcrumb)}
-            </a>
-            <span aria-hidden="true" class="opacity-70">
-              &raquo;
-            </span>
-          </li>
-        )
-      )}
+      index + 1 === breadcrumbList.length ? (
+        <li>
+          <span class:list={["capitalize opacity-75", { lowercase: index > 0 }]} aria-current="page">
+            {/* make the last part lowercase in Home > Tags > some-tag */}
+            {navLabels[breadcrumb] ?? decodeSegment(breadcrumb)}
+          </span>
+        </li>
+      ) : (
+        <li class="flex items-center gap-x-1">
+          <a href={getAssetPath(breadcrumb)} class="capitalize opacity-70">
+            {navLabels[breadcrumb] ?? decodeSegment(breadcrumb)}
+          </a>
+          <span aria-hidden="true" class="opacity-70">
+            &raquo;
+          </span>
+        </li>
+      ),
+    )}
   </ul>
 </nav>

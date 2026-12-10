@@ -14,9 +14,14 @@ const posts = defineCollection({
       modDatetime: z.coerce.date().optional().nullable(),
       title: z.string(),
       draft: z.boolean().optional(),
+      hideToc: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),
       description: z.string(),
-      timezone: z.string().optional(),
+      // An empty value means "not set", so the site timezone applies.
+      timezone: z
+        .string()
+        .optional()
+        .transform((tz) => tz || undefined),
     }),
 });
 

@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!node_modules", "!.astro", "!!pagefind", "!!dist", "!!.netlify", "!src/assets"]
+    "includes": ["**", "!node_modules", "!.astro", "!!pagefind", "!!dist", "!!.netlify", "!src/assets", "!src/blog"]
   },
   "html": {
     "formatter": { "enabled": true },
@@ -22,7 +22,21 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended"
+      "preset": "recommended",
+      "suspicious": {
+        "useIterableCallbackReturn": {
+          "level": "on",
+          "options": {
+            "checkForEach": false
+          }
+        }
+      },
+      "complexity": {
+        "noImportantStyles": "off"
+      },
+      "a11y": {
+        "noNoninteractiveTabindex": "off"
+      }
     }
   },
   "javascript": {

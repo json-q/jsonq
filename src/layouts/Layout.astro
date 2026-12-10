@@ -1,6 +1,8 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import config from "@/config";
+import CustomBodyEnd from "@/custom/BodyEnd.astro";
+import CustomHead from "@/custom/Head.astro";
 import { getAssetPath } from "@/utils/withBase";
 import "@/styles/global.css";
 
@@ -19,7 +21,7 @@ const rssHref = getAssetPath("rss.xml");
 ---
 
 <!doctype html>
-<html dir={site.dir ?? "ltr"} lang={site.lang} class="overflow-y-scroll scroll-smooth">
+<html dir={site.dir ?? "ltr"} lang={site.lang} class="overflow-y-scroll motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -74,6 +76,9 @@ const rssHref = getAssetPath("rss.xml");
     </script>
 
     <ClientRouter />
+
+    {/* Custom <head> content (analytics, verification, extra tags…) — edit src/custom/Head.astro */}
+    <CustomHead {title} {description} />
   </head>
   <body
     class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col"
@@ -82,5 +87,7 @@ const rssHref = getAssetPath("rss.xml");
     <script>
     import "@/scripts/theme";
     </script>
+    {/* Custom scripts/widgets before </body> — edit src/custom/BodyEnd.astro */}
+    <CustomBodyEnd />
   </body>
 </html>

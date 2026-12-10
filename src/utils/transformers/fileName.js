@@ -33,8 +33,8 @@ export const transformerFileName = ({ style = "v2", hideDot = false } = {}) => (
 
     if (!file) return;
 
-    // Add additional margin to code block
-    this.addClassToHast(node, `mt-8 ${style === "v1" ? "rounded-tl-none" : ""}`);
+    // Add additional margin and top padding to code block
+    this.addClassToHast(node, `mt-8 pt-4.5 ${style === "v1" ? "rounded-tl-none" : ""}`);
 
     // Add file name to code block
     node.children.push({

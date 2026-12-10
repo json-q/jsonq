@@ -24,6 +24,7 @@ const config: ResolvedAstroPaperConfig = {
     lightAndDarkMode: userConfig.features?.lightAndDarkMode ?? true,
     showBackButton: userConfig.features?.showBackButton ?? true,
     search: userConfig.features?.search ?? "pagefind",
+    toc: userConfig.features?.toc ?? true,
   },
   socials: userConfig.socials ?? [],
 };
