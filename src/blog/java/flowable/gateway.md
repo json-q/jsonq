@@ -1,7 +1,7 @@
 ---
 title: Flowable 流程引擎-网关
 pubDatetime: 2026-11-27
-modDatetime: 2026-12-04
+modDatetime: 2026-12-13
 description: 排他网关、并行网关、包容网关等
 tags:
   - SpringBoot
@@ -69,4 +69,30 @@ void startFLow() {
 
 ## 包容网关
 
-包容网关可以看作是排他网关和并行网关的结合体。
+包容网关可以看作是排他网关和并行网关的结合体，但是他的用法更接近排他网关，因为包容网关也只允许一个分支是默认流，其他分支都需要条件判断（这一点和排他网关一样），只是这些分支是可以同时并行的。下面是一个类似于入职流程的流程图，稍微复杂一点点
+
+![image](../assets/flowable/gateway/20261213200643.png)
+
+其中，`安排住宿` 和 `职位评估` 在传递匹配条件的值时，是可以和 `背景调查` `开头邮箱` 同时进行的，一块办手续更快嘛。
+
+然后创建流程定义，并发起一个流程实例，然后在发起人节点推进一步就到排他网关的分支和包容网关的分支了
+
+```java
+@Test
+void completeTask() {
+    HashMap<String, Object> variables = new HashMap<>();
+    variables.put("needAccommodation", 1);
+    variables.put("needPost", 1);
+
+    // 根据 taskId 完成审批
+    taskService.complete("a777f092-f6f2-11f1-8896-743af4ddca1a", variables); // taskId
+}
+```
+
+此时观察 `ACT_RU_TASK` 表，到这个地方就跟并行网关差不多了，各节点同时审批即可。
+
+![image](../assets/flowable/gateway/20261213204608.png)
+
+## 事件网关
+
+TODO
