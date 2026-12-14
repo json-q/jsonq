@@ -1,7 +1,9 @@
+output: false
+
 pre-commit:
   commands:
     format:
-      run: pnpm format {staged_files}
+      run: pnpm format --no-errors-on-unmatched --files-ignore-unknown=true --colors=off {staged_files}
       stage_fixed: true
     check:
       run: pnpm check

@@ -21,6 +21,9 @@
   },
   "linter": {
     "enabled": true,
+    "domains": {
+      "astro": "recommended"
+    },
     "rules": {
       "preset": "recommended",
       "suspicious": {
