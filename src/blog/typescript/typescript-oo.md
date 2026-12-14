@@ -144,7 +144,10 @@ class Person {
 // TS 提供的语法糖可以直接在 constructor 中声明并传入参数赋值
 // 参数前方必须使用显式修饰符
 class Person {
-  constructor(public name: string, private _age: number) {}
+  constructor(
+    public name: string,
+    private _age: number,
+  ) {}
   // ...
 }
 ```
@@ -162,7 +165,10 @@ _例子_：实现一个通用函数，来计算 矩形、圆形、三角形的�
 
 ```ts
 class Rectangle {
-  constructor(public width: number, public height: number) {}
+  constructor(
+    public width: number,
+    public height: number,
+  ) {}
 
   getArea() {
     return this.width * this.height;
@@ -197,7 +203,10 @@ abstract class Shape {
   abstract getArea();
 }
 class Rectangle extends Shape {
-  constructor(public width: number, public height: number) {
+  constructor(
+    public width: number,
+    public height: number,
+  ) {
     super();
   }
 
@@ -234,11 +243,17 @@ calcArea(new Rectangle(1, 2));
 
 ```ts
 class Person {
-  constructor(public name: string, public age: number) {}
+  constructor(
+    public name: string,
+    public age: number,
+  ) {}
 }
 
 class Cat {
-  constructor(public name: string, public age: number) {}
+  constructor(
+    public name: string,
+    public age: number,
+  ) {}
 }
 
 function getPerson(p: Person) {

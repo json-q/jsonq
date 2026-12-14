@@ -467,8 +467,8 @@ server {
 
 ```css
 /* 子应用注册时的 name */
-div[data-name="cra"],
-div[data-name="rc"] {
+div[data-name='cra'],
+div[data-name='rc'] {
   height: 100%;
 }
 ```

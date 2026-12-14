@@ -108,10 +108,7 @@ export default [
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      "react-refresh/only-export-components": [
-        "warn",
-        { allowConstantExport: true },
-      ],
+      "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
     },
   },
   {
@@ -308,16 +305,7 @@ module.exports = {
     "color-function-notation": null,
     "less/no-duplicate-variables": null,
   },
-  ignoreFiles: [
-    "**/.js",
-    "/*.jsx",
-    "/.tsx",
-    "**/.ts",
-    "**/dist/**",
-    "**/es/**",
-    "**/lib/**",
-    "**/node_modules/**",
-  ],
+  ignoreFiles: ["**/.js", "/*.jsx", "/.tsx", "**/.ts", "**/dist/**", "**/es/**", "**/lib/**", "**/node_modules/**"],
 };
 ```
 

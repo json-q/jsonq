@@ -488,6 +488,7 @@ export default {
    ```
 
 3. 接收事件
+
    ```html
    <!-- B.vue -->
    <template>
@@ -790,6 +791,7 @@ Vue 中将 **`<slot>` 元素作为承载分发内容**的出口；在封装组�
 在切换组件后，切换前的组件会被**销毁**掉，再次回来时会**重新创建**组件，所有的元素及状态都会重新编译，若需要在切换组件时依旧让组件**不被销毁**，可以使用`keep-alive`
 
 1. `keep-alive` 内部包裹的组件默认都会被缓存
+
    ```html
    <KeepAlive>
      <!-- 这里的组件当切换时，不会销毁和重新创建 -->
@@ -814,7 +816,6 @@ Vue 中将 **`<slot>` 元素作为承载分发内容**的出口；在封装组�
 对于某些组件若需要通过**异步的方式来进行加载**（目的是可以对其进行分包处理），Vue 中提供了一个函数：`defineAsyncComponent`。
 
 - defineAsyncComponent 接受两种类型的参数：
-
   - **类型一**：工厂函数，该工厂函数需要返回一个 `Promise` 对象
 
   ```js
@@ -875,16 +876,8 @@ Vue 中将 **`<slot>` 元素作为承载分发内容**的出口；在封装组�
 
 ```html
 <template>
-  <input
-    type="text"
-    :value="firstName"
-    @input="$emit('update:firstName', $event.target.value)"
-  />
-  <input
-    type="text"
-    :value="lastName"
-    @input="$emit('update:lastName', $event.target.value)"
-  />
+  <input type="text" :value="firstName" @input="$emit('update:firstName', $event.target.value)">
+  <input type="text" :value="lastName" @input="$emit('update:lastName', $event.target.value)">
 </template>
 <script>
   export default {

@@ -251,7 +251,7 @@ public R wxLogin(String code) {
 小程序的 input 组件配置 `type="nickname"`
 
 ```html
-<input type="nickname" model:value="{{ nameValue }}" placeholder="请输入昵称" />
+<input type="nickname" model:value="{{ nameValue }}" placeholder="请输入昵称">
 ```
 
 ```js

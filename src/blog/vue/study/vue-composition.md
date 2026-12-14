@@ -212,7 +212,6 @@ export default function useCount() {
 `readonly` 会返回原始对象的只读代理（也就是它依然是一个 Proxy，这是一个 proxy 的 set 方法被劫持，并且不能对其进行修改）
 
 - 开发中常见的 readonly 方法会传入三个类型的参数：
-
   - 类型一：普通对象
   - 类型二：`reactive` 返回的对象
   - 类型三：`ref` 的对象
@@ -532,7 +531,7 @@ export default {
         // Proxy{...}, Proxy{...}
         console.log(newV, oldV);
       },
-      { immediate: true }
+      { immediate: true },
     );
 
     // 侦听 reactive 的变化，需要返回普通对象，而不是 Proxy，需要侦听的参数为回调，并解构
@@ -543,7 +542,7 @@ export default {
         // Proxy{...}, {...}
         console.log(newV, oldV);
       },
-      { immediate: true, deep: true }
+      { immediate: true, deep: true },
     );
 
     return { msg };

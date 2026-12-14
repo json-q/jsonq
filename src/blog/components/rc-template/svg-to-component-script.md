@@ -304,7 +304,7 @@ const transSvgToComponent = async () => {
             plugins: ["@svgr/plugin-jsx"],
             icon: true,
           },
-          { componentName }
+          { componentName },
         );
 
         // 代码按照项目的 prettier 进行格式化
@@ -329,10 +329,7 @@ const transSvgToComponent = async () => {
 
   // 写入 index.ts
   const indexFileContent = arr
-    .map(
-      (a) =>
-        `export { default as ${a.componentName} } from './${a.componentName}';`
-    )
+    .map((a) => `export { default as ${a.componentName} } from './${a.componentName}';`)
     .join("\n");
 
   fs.writeFileSync(resolve(outDir, indexFileName), indexFileContent, "utf-8");
@@ -415,7 +412,7 @@ const jsxCode = await transform(
     icon: true,
     template: customTemplate,
   },
-  { componentName }
+  { componentName },
 );
 // ...
 ```

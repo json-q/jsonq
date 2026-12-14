@@ -265,7 +265,7 @@ module.exports = {
 - 将该 less 文件引入 app.ts 文件中
 
 ```css
-@import "@antmjs/vantui/es/style/var.less";
+@import '@antmjs/vantui/es/style/var.less';
 
 :root,
 page {
@@ -311,10 +311,7 @@ enum ErrorCode {
 
 class HttpRequest {
   // 处理WX请求异常状态码。请求成功，但官方返回异常状态
-  private handlerWXErrorStatus(
-    errMsg: string,
-    { toast = true }: IRequestConfig
-  ) {
+  private handlerWXErrorStatus(errMsg: string, { toast = true }: IRequestConfig) {
     toast &&
       Taro.showToast({
         title: `${errMsg}，错误码：${statusCode}`,
@@ -323,10 +320,7 @@ class HttpRequest {
   }
 
   // 处理WX请求异常。请求出错
-  private handlerWXError(
-    err: TaroGeneral.CallbackResult,
-    { toast = true }: IRequestConfig
-  ) {
+  private handlerWXError(err: TaroGeneral.CallbackResult, { toast = true }: IRequestConfig) {
     let errMsg = "";
     if (/timeout/.test(err.errMsg)) {
       errMsg = "请求超时";
@@ -363,10 +357,7 @@ class HttpRequest {
   private request<T>(requestConfig: IRequestConfig): Promise<R<T>> {
     return new Promise((resolve, reject) => {
       // 默认header
-      const contentType =
-        requestConfig.method === "GET"
-          ? "application/x-www-form-urlencoded"
-          : "application/json";
+      const contentType = requestConfig.method === "GET" ? "application/x-www-form-urlencoded" : "application/json";
       const header = {
         "content-type": contentType,
         ...requestConfig.header,
@@ -374,16 +365,13 @@ class HttpRequest {
       };
       // 是否显示loading，显示mask用于阻止用户多次点击
       if (requestConfig.loading) {
-        Taro.showLoading &&
-          Taro.showLoading({ title: "加载中...", mask: true });
+        Taro.showLoading && Taro.showLoading({ title: "加载中...", mask: true });
       }
 
       Taro.request({
         method: requestConfig.method,
         // h5 端需要代理跨域
-        url: H5
-          ? `/api${requestConfig.url}`
-          : `${BASE_API}${requestConfig.url}`,
+        url: H5 ? `/api${requestConfig.url}` : `${BASE_API}${requestConfig.url}`,
         data: requestConfig.data,
         header,
         dataType: !requestConfig.dataType ? "json" : "其他",
@@ -397,12 +385,10 @@ class HttpRequest {
           const data = res.data as R<T>;
 
           // 先校验返回的状态码，非200状态码处理
-          if (statusCode !== 200)
-            this.handlerWXErrorStatus(res.errMsg, requestConfig);
+          if (statusCode !== 200) this.handlerWXErrorStatus(res.errMsg, requestConfig);
 
           // 返回状态码无误，再校验 后台状态码
-          if (data.code !== 200)
-            this.responseInterceptorsHandler(data.code, data.msg);
+          if (data.code !== 200) this.responseInterceptorsHandler(data.code, data.msg);
           resolve(data);
         },
         fail: (err) => {

@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!node_modules", "!.astro", "!!pagefind", "!!dist", "!!.netlify", "!src/assets", "!src/blog"]
+    "includes": ["**", "!node_modules", "!.astro", "!!pagefind", "!!dist", "!!.netlify", "!src/assets"]
   },
   "html": {
     "formatter": { "enabled": true },
@@ -58,6 +58,17 @@
       "source": {
         "organizeImports": "on"
       }
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": true,
+      "formatEmbeds": true,
+      "lineWidth": 80
+    },
+    "parser": {
+      "frontmatter": true,
+      "cjkFriendlyEmphasis": true
     }
   },
   "overrides": [

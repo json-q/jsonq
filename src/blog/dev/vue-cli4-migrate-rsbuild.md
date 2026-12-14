@@ -141,17 +141,14 @@ export default defineConfig({
 将 `<title><%= webpackConfig.name %></title>` 去掉，修改 `<link rel="icon" href="<%= BASE_URL %>favicon.ico">`
 
 ```html
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-    <meta name="renderer" content="webkit" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
-    />
-    <link rel="icon" href="<%= assetPrefix %>/favicon.ico" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="renderer" content="webkit">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link rel="icon" href="<%= assetPrefix %>/favicon.ico">
   </head>
   <body>
     <div id="app"></div>
@@ -436,10 +433,10 @@ npm remove html-webpack-plugin script-ext-html-webpack-plugin @vue/cli-plugin-un
 $--color-primary: #1890ff;
 
 // element-variables.scss 删除 :export 部分，导入 _theme-vars.scss，其它保持不变
-@import "./theme-vars";
+@import './theme-vars';
 
 // element-variables.module.scss
-@import "./theme-vars";
+@import './theme-vars';
 
 :export {
   theme: $--color-primary;
@@ -460,8 +457,7 @@ element-ui 的样式搞定了，还有一个 [Sidebar](https://github.com/PanJia
 
 ```js
 // 动态 require 路由，伪代码
-item.component = (resolve) =>
-  require([`@/views${item.path ? item.path : ""}`], resolve);
+item.component = (resolve) => require([`@/views${item.path ? item.path : ""}`], resolve);
 
 // 需改为
 item.component = () => import(`@/views${item.path ? item.path : ""}`);

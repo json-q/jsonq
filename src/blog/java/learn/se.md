@@ -762,7 +762,6 @@ System.out.println(parsed);                         // 2023-01-01T10:30
 Collection 是所有集合的父接口。
 
 - `Collection<E>` 父接口
-
   - `List<E>` 继承 `Collection<E>` 的接口
     - `ArrayList<E>` 实现类
     - `LinkedList<E>` 实现类，和 `ArrayList` 的区别是：LinkedList 是双链表结构，ArrayList 是数组结构。

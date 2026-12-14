@@ -253,7 +253,7 @@ public class ThymeleafRenderer {
 这里简单提取一些简单的 html 结构示例及样式吧，以便大家可以直接根据现有业务自行修改使用
 
 ```html
-<!DOCTYPE html>
+<!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
   <head>
     <style>
@@ -346,19 +346,14 @@ public class ThymeleafRenderer {
       <!-- 24 列，24 列在占格布局上更为灵活，可以应对大部分的行布局 -->
       <colgroup>
         <th:block th:each="i : ${#numbers.sequence(1, 24)}">
-          <col th:width="${#numbers.formatDecimal(100/24, 1, 2) + '%'}" />
+          <col th:width="${#numbers.formatDecimal(100/24, 1, 2) + '%'}">
         </th:block>
       </colgroup>
 
       <tbody>
         <!-- 填报人 -->
         <tr>
-          <td
-            colspan="24"
-            style="border: none;"
-            class="py-2"
-            th:text="'填报人：' + ${record.username}"
-          ></td>
+          <td colspan="24" style="border: none;" class="py-2" th:text="'填报人：' + ${record.username}"></td>
         </tr>
 
         <!-- 巡视区域 -->
@@ -376,11 +371,7 @@ public class ThymeleafRenderer {
                   class="flex items-center"
                   th:each="opt : ${#strings.arraySplit('一体化,人工湿地,一体化+人工湿地,提升泵站,生态沟,净化槽', ',')}"
                 >
-                  <input
-                    type="checkbox"
-                    th:checked="${record.facilityType == opt}"
-                    readonly
-                  />
+                  <input type="checkbox" th:checked="${record.facilityType == opt}" readonly>
                   <span class="pr-4 pl-1" th:text="${opt}"></span>
                 </div>
               </div>
@@ -396,20 +387,14 @@ public class ThymeleafRenderer {
 
         <!-- 动态内容 -->
         <tr th:if="${record.facilityType == '提升泵站'}">
-          <td
-            colspan="24"
-            th:text="'提升泵站提升水量：' + ${record.waterIntake} + ' m³/h'"
-          ></td>
+          <td colspan="24" th:text="'提升泵站提升水量：' + ${record.waterIntake} + ' m³/h'"></td>
         </tr>
         <th:block th:unless="${record.facilityType == '提升泵站'}">
           <tr>
             <th colspan="3">
               <div class="label">进水水量</div>
             </th>
-            <td
-              colspan="21"
-              th:text="'设计进水水量：' + ${record.waterIntake} + ' m³/d'"
-            ></td>
+            <td colspan="21" th:text="'设计进水水量：' + ${record.waterIntake} + ' m³/d'"></td>
           </tr>
           <tr>
             <th colspan="3">
@@ -422,11 +407,7 @@ public class ThymeleafRenderer {
                   class="flex flex-wrap items-center"
                   th:each="opt : ${#strings.arraySplit('正常,异常（发黑）,异常（发黄）,异常（发白）',',')}"
                 >
-                  <input
-                    type="checkbox"
-                    th:checked="${record.waterOutlet == opt}"
-                    readonly
-                  />
+                  <input type="checkbox" th:checked="${record.waterOutlet == opt}" readonly>
                   <span class="pr-4 pl-1" th:text="${opt}"></span>
                 </div>
               </div>
@@ -441,12 +422,7 @@ public class ThymeleafRenderer {
           </th>
           <td colspan="21">
             <th:block th:if="${record.imgUrl}">
-              <img
-                th:each="url : ${#strings.arraySplit(record.imgUrl, ',')}"
-                th:src="${url}"
-                width="80"
-                class="mr-2"
-              />
+              <img th:each="url : ${#strings.arraySplit(record.imgUrl, ',')}" th:src="${url}" width="80" class="mr-2">
             </th:block>
           </td>
         </tr>

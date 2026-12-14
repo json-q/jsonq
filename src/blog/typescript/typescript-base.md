@@ -22,7 +22,6 @@ tsc --version
 ### ts 的运行环境
 
 - 方式一：通过 `webpack`，配置本地的 TypeScript 编译环境和开启一个本地服务，可以直接运行在浏览器上。
-
   - 通过 webpack 配置 ts 运行环境可参考 coderwhy 文章：https://mp.weixin.qq.com/s/wnL1l-ERjTDykWM76l4Ajw
 
 - 方式二：通过 `ts-node` 库，为 TypeScript 的运行提供执行环境；

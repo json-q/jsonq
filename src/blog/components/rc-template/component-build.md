@@ -391,10 +391,7 @@ const build = gulp.parallel(gulp.series(compileCJS, compileESM));
  * 拷贝less文件
  */
 function copyLess() {
-  return gulp
-    .src(paths.copyStyles)
-    .pipe(gulp.dest(paths.dest.lib))
-    .pipe(gulp.dest(paths.dest.esm));
+  return gulp.src(paths.copyStyles).pipe(gulp.dest(paths.dest.lib)).pipe(gulp.dest(paths.dest.esm));
 }
 
 // gulp.parallel 的 args 是同时执行，gulp.series 的 args 是一个执行完毕执行下一个
@@ -430,11 +427,7 @@ function less2css() {
     .pipe(gulp.dest(paths.dest.esm));
 }
 
-const build = gulp.parallel(
-  gulp.series(compileCJS, compileESM),
-  copyLess,
-  less2css
-);
+const build = gulp.parallel(gulp.series(compileCJS, compileESM), copyLess, less2css);
 ```
 
 执行 `pnpm build`，检查打包文件，如图所示就是成功的。
@@ -516,7 +509,7 @@ function compileScripts(babelEnv, destDir) {
         } else {
           next();
         }
-      })
+      }),
     )
     .pipe(gulp.dest(destDir));
 }
@@ -673,9 +666,7 @@ export default defineConfig({
   resolve: {
     // sb 打包时，由于组件库为本地目录，sb 找不到路径会打包错误，需使用 alias 指向正确路径
     alias: {
-      "rclt-components": fileURLToPath(
-        new URL("../packages/components", import.meta.url)
-      ),
+      "rclt-components": fileURLToPath(new URL("../packages/components", import.meta.url)),
     },
   },
   plugins: [
@@ -981,29 +972,20 @@ function less2css() {
 新建一个 `test-dist.html`，引入 react、react-dom、babel 的 umd 链接
 
 ```html
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="./packages/components/dist/rclt.min.css" />
+    <link rel="stylesheet" href="./packages/components/dist/rclt.min.css">
   </head>
   <body>
     <div id="root"></div>
   </body>
-  <script
-    src="https://unpkg.com/react@18/umd/react.development.js"
-    crossorigin
-  ></script>
-  <script
-    src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
-    crossorigin
-  ></script>
-  <script
-    src="https://unpkg.com/@babel/standalone/babel.min.js"
-    crossorigin
-  ></script>
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
   <script src="./packages/components/dist/rclt.min.js"></script>
   <script type="text/babel">
     const { Button } = rclt;

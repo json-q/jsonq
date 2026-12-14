@@ -801,6 +801,7 @@ export default store;
 
 - 获取 state：`$store.state.user.xxx`，xxx 为 state 内部数据
 - 获取 getter：`$store.getters[user/xxx]`，xxx 为 getters 内部对 state 数据处理的函数
+
   ```js
   getters: {
     // 四个参数
@@ -811,6 +812,7 @@ export default store;
   }
   ```
 - 获取 mutation：`$store.commit("user/xxx")`，xxx 为 mutation 内部修改 state 的函数
+
   ```js
   actions: {
     // 六个参数
@@ -872,7 +874,6 @@ function btnClick() {
 ### state
 
 1. 读取和写入 state
-
    - 默认情况下，通过 store 实例访问状态来**直接读取和写入状态**
 
    ```js
@@ -883,7 +884,6 @@ function btnClick() {
    ```
 
 2. 重置 state
-
    - 通过调用 store 上的 `$reset()` 方法将**状态 重置 到其初始值**
 
    ```js
@@ -893,6 +893,7 @@ function btnClick() {
 3. 改变 state
    - 除了直接用 `store.counter++` 修改 store，还可以调用 `$patch` 方法
    - 它允许使用部分 state 对象同时应用多个更改。（一次更改多个 state 值）
+
    ```js
    nameStore.$patch({
      name: "李四",
@@ -900,7 +901,6 @@ function btnClick() {
    });
    ```
 4. 替换 State
-
    - 可以通过将其 `$state` 属性设置为新对象来**替换 Store 的整个状态**
 
    ```js
@@ -933,12 +933,14 @@ export const useUserInfo = defineStore("userInfo", {
 ```
 
 1. 访问当前 store 的 getters
+
    ```js
    userInfoStore = useUserInfo();
    console.log(userInfoStore.getName);
    ```
 2. getters 中访问自己的其他 getters
    - 通过 this 来访问到当前 store 实例的所有其他属性;
+
    ```js
     getters: {
       getName: (state) => this.doubleAge + 1
@@ -946,6 +948,7 @@ export const useUserInfo = defineStore("userInfo", {
    ```
 3. 访问其它 store 的 getters
    - 直接引入并定义其它 store 即可
+
    ```js
     getName(state)=>{
       const otherStore = useOther()

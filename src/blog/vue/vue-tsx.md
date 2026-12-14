@@ -65,7 +65,9 @@ template 写法
   const props = defineProps<MyProps>();
 </script>
 
-<template> {{ props.message }} </template>
+<template>
+  {{ props.message }}
+</template>
 ```
 
 jsx 写法：使用 `PropType` 可以对入参类型做进一步的类型约束
@@ -307,7 +309,7 @@ export default defineComponent({
 ```jsx
 <ChildJSXComp>
   <div>Parnt Content</div>,
-</ChildJSXComp>
+</ChildJSXComp>;
 ```
 
 ## v-bind 动态绑定多个值

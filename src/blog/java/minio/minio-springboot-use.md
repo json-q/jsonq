@@ -170,7 +170,7 @@ antd 组件，前端设置了跨域代理，以 `/api` 开头的请求都会代�
 ```jsx
 <Upload name="file" action="/api/upload/image" list-type="picture-card">
   Click to Upload
-</Upload>
+</Upload>;
 ```
 
 前端展示效果

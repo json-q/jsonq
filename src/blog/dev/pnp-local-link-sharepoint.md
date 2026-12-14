@@ -97,18 +97,13 @@ const webSite = pnp.SPNS.Web("childSite");
 
 ```js
 // v4
-sp.lists
-  .getByTitle("myTitle")
-  .items.getById(1)
-  .attachmentFiles.add(fileData.fileName, fileData.file);
+sp.lists.getByTitle("myTitle").items.getById(1).attachmentFiles.add(fileData.fileName, fileData.file);
 
 // v3
 sp.lists
   .getByTitle("myTitle")
   .items.getById(1)
-  .attachmentFiles.addMultiple([
-    { name: fileData.fileName, content: fileData.file },
-  ]);
+  .attachmentFiles.addMultiple([{ name: fileData.fileName, content: fileData.file }]);
 ```
 
 数据附件获取，移除了 `get` 调用

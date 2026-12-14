@@ -28,14 +28,7 @@ pnpm i turbo -D -w
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [
-        ".next/**",
-        "storybook-static/**",
-        "!.next/cache/**",
-        "dist/**",
-        "es/**",
-        "lib/**"
-      ]
+      "outputs": [".next/**", "storybook-static/**", "!.next/cache/**", "dist/**", "es/**", "lib/**"]
     },
     "dev": {
       "cache": false,

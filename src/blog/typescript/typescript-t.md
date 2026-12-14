@@ -72,7 +72,10 @@ const p: Person<HobbyType, string> = {
 
 ```ts
 class Person<S = string, N = number> {
-  constructor(public name: S, public age: N) {}
+  constructor(
+    public name: S,
+    public age: N,
+  ) {}
 }
 
 // const p = new Person("张三",18)
@@ -213,10 +216,7 @@ function sum(a: any, b: any) {
  * a: T, b: T ：限制传入的两个参数类型一样
  * (...): T extends number ? number : string：如果不做条件类型判断 ，返回的参数是字面量而非类型
  */
-function sum<T extends string | number>(
-  a: T,
-  b: T
-): T extends number ? number : string;
+function sum<T extends string | number>(a: T, b: T): T extends number ? number : string;
 function sum(a: any, b: any) {
   return a + b;
 }
@@ -253,18 +253,10 @@ function foo() {
 }
 
 // 使用 infer 推断返回类型并将其返回
-type MyReturnType<T extends (...args: any) => any> = T extends (
-  ...args: any
-) => infer R
-  ? R
-  : never;
+type MyReturnType<T extends (...args: any) => any> = T extends (...args: any) => infer R ? R : never;
 
 // 使用 infer 推断参数并返回参数类型
-type MyParamType<T extends (...args: any) => any> = T extends (
-  ...args: infer P
-) => any
-  ? P
-  : never;
+type MyParamType<T extends (...args: any) => any> = T extends (...args: infer P) => any ? P : never;
 
 type Fn1ReturnType = MyReturnType<Fn1Type>; // type Fn1ReturnType = number
 type Fn1ParamType = MyParamType<Fn1Type>; // type Fn1ParamType = [a: number, b: number]
@@ -465,7 +457,5 @@ type InfoReturnType = ReturnType<typeof info>; // string
  * 第一个 extends (...args) => 是为了限制传入的 T 类型
  * 第二个 extends (...args) => 是做判断 ，使用 infer 推断类型并返回
  */
-type MyReturnType<T extends (...args) => any> = T extends (...args) => infer R
-  ? R
-  : never;
+type MyReturnType<T extends (...args) => any> = T extends (...args) => infer R ? R : never;
 ```

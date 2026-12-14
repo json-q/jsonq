@@ -1,8 +1,6 @@
 pre-commit:
   commands:
     format:
-      glob: "*.{astro,ts,tsx,js,jsx,mjs,cjs,json,jsonc,css,html,svg}"
-      exclude: "^src/blog/"
       run: pnpm format {staged_files}
       stage_fixed: true
     check:

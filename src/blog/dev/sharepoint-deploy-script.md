@@ -37,7 +37,7 @@ const sp = spfi().using(
   SPDefault({
     // 利用 sp-rest-proxy 实现的 Sharepoint 代理地址
     baseUrl: "https://localhost:9999",
-  })
+  }),
 );
 
 // 文件夹创建 api
@@ -89,7 +89,7 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 const sp = spfi().using(
   SPDefault({
     baseUrl: "https://localhost:9999", // proxy 代理地址
-  })
+  }),
 );
 
 const BaseConfig = {
@@ -135,11 +135,7 @@ async function handleAssets(localPath: string, remotePath: string) {
   await Promise.all(
     items
       .filter((item) => item.isFile())
-      .map((item) =>
-        limit(() =>
-          uploadFileToSharePoint(path.join(localPath, item.name), remotePath)
-        )
-      )
+      .map((item) => limit(() => uploadFileToSharePoint(path.join(localPath, item.name), remotePath))),
   );
 }
 
@@ -344,7 +340,7 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 const sp = spfi().using(
   SPDefault({
     baseUrl: "https://localhost:9999", // proxy 代理地址
-  })
+  }),
 );
 
 const BaseConfig = {
@@ -389,11 +385,7 @@ async function processDirectory(localPath: string, remotePath: string) {
   await Promise.all(
     items
       .filter((item) => item.isFile() && item.name !== "work.aspx")
-      .map((item) =>
-        limit(() =>
-          uploadFileToSharePoint(path.join(localPath, item.name), remotePath)
-        )
-      )
+      .map((item) => limit(() => uploadFileToSharePoint(path.join(localPath, item.name), remotePath))),
   );
 }
 

@@ -306,9 +306,7 @@ export const router = createBrowserRouter([
       {
         index: true,
         lazy: async () => {
-          const { default: Component, clientLoader: loader } = await import(
-            "../pages/home"
-          );
+          const { default: Component, clientLoader: loader } = await import("../pages/home");
           return { Component, loader };
         },
       },
@@ -443,9 +441,7 @@ export default function Dashboard() {
     <div>
       <h1>Dashboard</h1>
       {/* 用户为 admin 角色才有 button 权限 */}
-      {routeMatch.handle.auth.includes(currentUserInfo.role) && (
-        <button>Click me</button>
-      )}
+      {routeMatch.handle.auth.includes(currentUserInfo.role) && <button>Click me</button>}
     </div>
   );
 }

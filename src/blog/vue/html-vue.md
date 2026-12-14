@@ -82,11 +82,11 @@ es 包支持 import 导入的写法，比如这样
 - 如果不使用，就需要 `import {} from "./lib/es/vue.esm-browser.prod.min.js"` 引入相对或绝对路径，冗余且意义不大
 
 ```html
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
   </head>
   <body>
@@ -133,9 +133,7 @@ const options = {
 };
 
 // 引入 App.vue 根文件
-const loadComponent = defineAsyncComponent(() =>
-  loadModule("./pages/App.vue", options)
-);
+const loadComponent = defineAsyncComponent(() => loadModule("./pages/App.vue", options));
 
 // 挂载 vue
 createApp(loadComponent).mount("#app");
@@ -175,7 +173,7 @@ createApp(loadComponent).mount("#app");
 1. 下载 `antd vue` 相关的 min.js 和 css 并在 `index.html` 使用 map 映射（官网上还明确标注依赖了 dayjs 的 plugin 插件）
 
 ```html
-<link rel="stylesheet" href="./lib/es/antd.reset.min.css" />
+<link rel="stylesheet" href="./lib/es/antd.reset.min.css">
 
 <script type="importmap">
   {

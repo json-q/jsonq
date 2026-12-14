@@ -32,7 +32,6 @@ tags:
   ```
 
   具体安装流程图如下：
-
   - ![选择安装方式](./assets/vue-know/1740465698615-n16bxyvc.jpg)
   - ![自定义安装选项](./assets/vue-know/1740475766663-0pyu35yv.jpg)
   - ![选择Vue版本](./assets/vue-know/1740465698715-n8pqoaf0.jpg)
@@ -46,7 +45,6 @@ tags:
 ## 模板语法(Mustache 语法)
 
 - data 返回的对象是有添加到 Vue 的响应式系统中
-
   - 当 data 中的数据发生改变时，对应的内容也会发生更新。
   - Mustache 中不仅仅可以是 data 中的属性，也可以是一个 JavaScript 的表达式
 
@@ -148,7 +146,6 @@ tags:
   - 当数据为**某个状态**时，字体显示红色。
   - 当数据**另一个状态**时，字体显示黑色。我们可以传给 `:class` (`v-bind:class` 的简写) 一个对象，以动态地切换 class
 - 绑定 class 有两种方式：
-
   - **对象语法**
 
   ```html
@@ -200,7 +197,6 @@ tags:
   ```
 
   ![结果](./assets/vue-know/1740465699445-hozbm4oc.jpg)
-
   - **数组语法**
 
   ```html
@@ -279,6 +275,7 @@ tags:
   ![结果](./assets/vue-know/1740465699639-3caau1yg.jpg)
 
 - 数组语法：
+
   ```html
   <div id="app">
     <!-- 数组语法可以将多个样式对象作用到同一个元素上 -->
@@ -454,7 +451,7 @@ tags:
 ```html
 <div id="app">
   <button @click.stop="btnClick">按钮</button>
-  <input type="text" @keyup.enter="onEnter" />
+  <input type="text" @keyup.enter="onEnter">
 </div>
 ```
 
@@ -595,7 +592,6 @@ tags:
    ```
 
 2. checkbox
-
    - **单个勾选框**：`v-model`为**布尔值**，此时 `value`值并不影响`v-model`的属性
 
    ```html
@@ -631,6 +627,7 @@ tags:
    ![结果](./assets/vue-know/1740465700246-dfgcq4w1.jpg)
 
 3. radio
+
    ```html
    <div id="app">
      <input type="radio" value="male" v-model="gender" />男

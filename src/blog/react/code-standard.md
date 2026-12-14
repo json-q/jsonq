@@ -366,13 +366,11 @@ const commitRE =
 if (!commitRE.test(msg)) {
   console.log();
   console.error(
-    `  ${pico.white(pico.bgRed(" ERROR "))} ${pico.red(
-      `invalid commit message format.`
-    )}\n\n` +
+    `  ${pico.white(pico.bgRed(" ERROR "))} ${pico.red(`invalid commit message format.`)}\n\n` +
       pico.red(`  you should submit good message format. Examples:\n\n`) +
       `    ${pico.green(`feat: add a new feature`)}\n` +
       `    ${pico.green(`fix: fixed a logic bug`)}\n\n` +
-      pico.red(`or you can install <git-commit-plugin> to complete commit.\n`)
+      pico.red(`or you can install <git-commit-plugin> to complete commit.\n`),
   );
   process.exit(1);
 }

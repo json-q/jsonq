@@ -269,10 +269,7 @@ export const getFileIdByUploadValue = (fileList?: UploadFile<R<string>>[]) => {
   const attachmentId = fileList.reduce((accu, curr) => {
     if (curr.response?.data && curr.status !== "error") {
       return accu.concat(curr.response.data);
-    } else if (
-      (curr.response?.data || curr.uid.indexOf("rc-") === -1) &&
-      curr.status !== "error"
-    ) {
+    } else if ((curr.response?.data || curr.uid.indexOf("rc-") === -1) && curr.status !== "error") {
       // 编辑时，没有 response，目前拼接的是 uid 字段
       return accu.concat(curr.uid);
     }
@@ -290,9 +287,7 @@ export const getFileIdByUploadValue = (fileList?: UploadFile<R<string>>[]) => {
  * @param fileData
  * @returns
  */
-export const getFileListByFileData = (
-  fileData: FileData[] = []
-): UploadFile[] => {
+export const getFileListByFileData = (fileData: FileData[] = []): UploadFile[] => {
   const fileList: UploadFile[] = [];
   fileData.forEach((item) => {
     fileList.push({
